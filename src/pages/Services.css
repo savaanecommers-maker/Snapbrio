@@ -66,6 +66,8 @@
   .services-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .services-grid { grid-template-columns: 1fr; }
+  .service-detail-card { padding: 22px; }
+  .service-detail-card__header { flex-direction: row; }
 }

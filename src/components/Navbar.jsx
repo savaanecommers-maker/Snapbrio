@@ -41,12 +41,12 @@ export default function Navbar() {
           <div className="topbar__right">
             <a href="tel:+919110581825" className="topbar__link">
               <Phone size={12} />
-              +91 91105 81825
+              <span>+91 91105 81825</span>
             </a>
             <span className="topbar__sep" />
             <a href="mailto:info@snapbrio.savaan.in" className="topbar__link">
               <Mail size={12} />
-              info@snapbrio.savaan.in
+              <span>info@snapbrio.savaan.in</span>
             </a>
           </div>
         </div>

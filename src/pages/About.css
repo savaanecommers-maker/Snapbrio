@@ -131,3 +131,10 @@
 @media (max-width: 768px) {
   .about__why-grid { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 640px) {
+  .about__story-text p { font-size: 0.9375rem; }
+  .about__visual-inner { padding: 32px 24px; }
+  .about__visual-stats { gap: 16px; }
+  .about__why-item { padding: 16px 18px; }
+}

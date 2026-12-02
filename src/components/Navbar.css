@@ -1,6 +1,6 @@
 /* ===== TOP BAR ===== */
 .topbar {
-  background: rgba(6, 13, 26, 0.95);
+  background: rgba(6, 13, 26, 0.98);
   border-bottom: 1px solid rgba(255,255,255,0.05);
   padding: 7px 0;
 }
@@ -9,10 +9,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
 }
-
-.topbar__left {}
 
 .topbar__tagline {
   display: flex;
@@ -21,26 +19,28 @@
   font-size: 0.75rem;
   color: var(--gray-500);
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .topbar__dot {
-  width: 6px;
-  height: 6px;
+  width: 6px; height: 6px;
   border-radius: 50%;
   background: var(--cyan);
   box-shadow: 0 0 6px var(--cyan);
-  animation: pulse-dot 2s ease infinite;
+  animation: pulse-topbar 2s ease infinite;
+  flex-shrink: 0;
 }
 
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; box-shadow: 0 0 6px var(--cyan); }
-  50%       { opacity: 0.6; box-shadow: 0 0 12px var(--cyan); }
+@keyframes pulse-topbar {
+  0%, 100% { box-shadow: 0 0 6px var(--cyan); }
+  50%       { box-shadow: 0 0 12px var(--cyan); }
 }
 
 .topbar__right {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
+  margin-left: auto;
 }
 
 .topbar__link {
@@ -51,42 +51,37 @@
   font-weight: 500;
   color: var(--gray-400);
   transition: var(--transition);
+  white-space: nowrap;
 }
 
 .topbar__link:hover { color: var(--white); }
 .topbar__link svg   { flex-shrink: 0; color: var(--blue-light); }
 
 .topbar__sep {
-  width: 1px;
-  height: 14px;
+  width: 1px; height: 14px;
   background: rgba(255,255,255,0.12);
 }
 
 /* ===== MAIN NAV ===== */
 .navbar {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 0; left: 0; right: 0;
   z-index: 1000;
-  transition: transform 0.3s ease;
 }
 
 .navbar__main {
-  padding: 14px 0;
+  padding: 13px 0;
   transition: all 0.3s ease;
 }
 
-.navbar--scrolled .topbar {
-  display: none;
-}
+.navbar--scrolled .topbar { display: none; }
 
 .navbar--scrolled .navbar__main {
-  background: rgba(6, 13, 26, 0.92);
+  background: rgba(6, 13, 26, 0.94);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid rgba(255,255,255,0.07);
-  padding: 11px 0;
+  padding: 10px 0;
   box-shadow: 0 4px 32px rgba(0,0,0,0.4);
 }
 
@@ -101,13 +96,13 @@
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  margin-right: 8px;
+  margin-right: 4px;
   text-decoration: none;
 }
 
 .navbar__logo-text {
   font-family: var(--font-heading);
-  font-size: 1.625rem;
+  font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: -0.03em;
   background: linear-gradient(135deg, #ffffff 0%, #93c5fd 60%, #22d3ee 100%);
@@ -126,13 +121,14 @@
 }
 
 .navbar__link {
-  padding: 7px 13px;
+  padding: 7px 11px;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--gray-400);
   border-radius: var(--radius-sm);
   transition: var(--transition);
   position: relative;
+  white-space: nowrap;
 }
 
 .navbar__link:hover {
@@ -148,11 +144,9 @@
 .navbar__link--active::after {
   content: '';
   position: absolute;
-  bottom: -2px;
-  left: 50%;
+  bottom: -2px; left: 50%;
   transform: translateX(-50%);
-  width: 16px;
-  height: 2px;
+  width: 16px; height: 2px;
   background: var(--blue-light);
   border-radius: 2px;
 }
@@ -160,7 +154,8 @@
 /* CTA */
 .navbar__cta {
   flex-shrink: 0;
-  margin-left: 12px;
+  margin-left: 10px;
+  white-space: nowrap;
 }
 
 /* Hamburger */
@@ -169,17 +164,16 @@
   align-items: center;
   justify-content: center;
   color: var(--white);
-  padding: 7px;
+  padding: 8px;
   margin-left: auto;
   border-radius: var(--radius-sm);
-  background: rgba(255,255,255,0.05);
+  background: rgba(255,255,255,0.06);
   border: 1px solid rgba(255,255,255,0.1);
   transition: var(--transition);
+  flex-shrink: 0;
 }
 
-.navbar__hamburger:hover {
-  background: rgba(255,255,255,0.1);
-}
+.navbar__hamburger:hover { background: rgba(255,255,255,0.12); }
 
 /* Mobile menu */
 .navbar__mobile {
@@ -187,10 +181,9 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  padding: 0 20px;
-  background: rgba(6, 13, 26, 0.98);
-  border-top: 1px solid rgba(255,255,255,0.06);
-  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 0 16px;
+  background: rgba(6, 13, 26, 0.99);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
   max-height: 0;
   overflow: hidden;
   transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1), padding 0.3s ease;
@@ -198,16 +191,16 @@
 
 .navbar__mobile--open {
   max-height: 700px;
-  padding: 20px;
+  padding: 16px;
 }
 
 .navbar__mobile-contact {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 14px 0;
+  padding: 12px 0;
   border-bottom: 1px solid rgba(255,255,255,0.07);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   width: 100%;
 }
 
@@ -221,11 +214,12 @@
 }
 
 .navbar__mobile-contact a:hover { color: var(--white); }
-.navbar__mobile-contact svg    { color: var(--blue-light); }
+.navbar__mobile-contact svg    { color: var(--blue-light); flex-shrink: 0; }
 
 .navbar__mobile-link {
-  padding: 10px 12px;
-  font-size: 0.9375rem;
+  display: block;
+  padding: 11px 14px;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--gray-400);
   width: 100%;
@@ -243,6 +237,7 @@
   background: rgba(37,99,235,0.14);
 }
 
+/* ── Break points ── */
 @media (max-width: 1080px) {
   .navbar__links { display: none; }
   .navbar__cta   { display: none; }
@@ -250,7 +245,19 @@
   .navbar__mobile    { display: flex; }
 }
 
-@media (max-width: 600px) {
-  .topbar__left { display: none; }
-  .topbar__right { margin-left: auto; }
+/* On very small screens hide tagline in topbar, keep contact */
+@media (max-width: 540px) {
+  .topbar__left    { display: none; }
+  .topbar__right   { margin-left: auto; gap: 10px; }
+  .topbar__sep     { display: none; }
+  .topbar__link span { display: none; }     /* hide text, keep icon */
+  .topbar__link {
+    width: 30px; height: 30px;
+    justify-content: center;
+    padding: 0;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+  }
+  .topbar__link svg { color: var(--gray-400); }
 }

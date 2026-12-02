@@ -463,14 +463,21 @@
   .port-stats__item:nth-child(2) { border-right: none; }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .port-grid { grid-template-columns: 1fr; }
-  .cs-modal { margin: 16px; }
-  .cs-modal__header { padding: 28px 24px 24px; }
-  .cs-modal__body { padding: 28px 24px; }
-  .cs-modal__two-col { grid-template-columns: 1fr; gap: 24px; }
+  .port-stats__grid { grid-template-columns: repeat(2, 1fr); }
+  .port-stats__item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .port-stats__item:nth-child(3),
+  .port-stats__item:nth-child(4) { border-bottom: none; }
+  .port-filters { gap: 6px; }
+  .port-filter  { padding: 7px 14px; font-size: 0.8125rem; }
+  .cs-modal { margin: 12px; border-radius: 14px; }
+  .cs-modal__header { padding: 24px 20px 20px; }
+  .cs-modal__body { padding: 24px 20px; }
+  .cs-modal__two-col { grid-template-columns: 1fr; gap: 20px; }
   .cs-modal__results { grid-template-columns: 1fr; }
   .cs-modal__footer { flex-direction: column; }
-  .port-stats__grid { grid-template-columns: repeat(2, 1fr); }
-  .port-stats__item { border-right: none; }
+  .cs-modal__footer .btn { justify-content: center; }
+  .cs-modal__title { font-size: 1.5rem; }
+  .port-card__body { padding: 18px; }
 }

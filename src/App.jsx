@@ -11,6 +11,7 @@ import Industries from './pages/Industries'
 import Portfolio from './pages/Portfolio'
 import Careers from './pages/Careers'
 import Blog from './pages/Blog'
+import BlogPost from './pages/BlogPost'
 import Contact from './pages/Contact'
 
 function ScrollToTop() {
@@ -36,6 +37,7 @@ function Layout() {
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/contact" element={<Contact />} />
         </Routes>
       </main>

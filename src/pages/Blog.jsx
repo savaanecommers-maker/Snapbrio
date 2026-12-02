@@ -1,73 +1,110 @@
+import { Link } from 'react-router-dom'
+import { ArrowRight, Clock, Calendar, Tag } from 'lucide-react'
+import { blogPosts } from '../data/blogPosts'
 import './Blog.css'
 
-const posts = [
-  {
-    title: 'The Future of AI in Business Software: What to Expect in 2025',
-    category: 'Artificial Intelligence',
-    date: 'November 15, 2025',
-    excerpt: 'Artificial intelligence is no longer a futuristic concept — it is actively reshaping how businesses operate. From intelligent chatbots to predictive analytics, we explore the most impactful AI trends transforming enterprise software.',
-    readTime: '5 min read',
-  },
-  {
-    title: 'Why Every Small Business Needs a Custom Mobile App in 2025',
-    category: 'Mobile Development',
-    date: 'November 8, 2025',
-    excerpt: 'Mobile apps are no longer a luxury reserved for large enterprises. We break down how a custom mobile application can help small businesses improve customer engagement, streamline operations, and grow revenue.',
-    readTime: '4 min read',
-  },
-  {
-    title: 'Cloud vs On-Premise: Choosing the Right Infrastructure for Your Business',
-    category: 'Cloud Computing',
-    date: 'October 28, 2025',
-    excerpt: 'Deciding between cloud infrastructure and on-premise servers is a critical choice that affects cost, scalability, and security. This guide walks you through the key factors to consider for your business.',
-    readTime: '6 min read',
-  },
-]
+const catColors = {
+  'Artificial Intelligence': 'cyan',
+  'Software Development':    'blue',
+  'Mobile Development':      'blue',
+  'E-commerce':              'cyan',
+  'Digital Marketing':       'blue',
+  'Web Development':         'cyan',
+  'Cloud Computing':         'blue',
+  'Enterprise Software':     'cyan',
+}
 
 export default function Blog() {
+  const featured = blogPosts[0]
+  const rest     = blogPosts.slice(1)
+
   return (
     <div className="blog-page">
       {/* Page Hero */}
       <section className="page-hero">
         <div className="container">
-          <span className="section-label">Insights & Updates</span>
+          <span className="section-label">Insights & Guides</span>
           <h1 className="section-title" style={{ fontSize: 'clamp(2rem, 5vw, 3.25rem)' }}>
             SnapBrio <span className="gradient-text">Blog</span>
           </h1>
           <div className="divider" />
-          <p className="section-subtitle" style={{ maxWidth: 600 }}>
-            Technology insights, development tips, and digital transformation guides from the SnapBrio team.
+          <p className="section-subtitle" style={{ maxWidth: 620 }}>
+            Expert articles on software development, AI, digital marketing, cloud computing, and technology strategy — written to help your business grow.
           </p>
         </div>
       </section>
 
-      {/* Posts */}
-      <section className="section">
+      {/* Featured Article */}
+      <section className="section-sm">
         <div className="container">
+          <span className="section-label">Featured Article</span>
+          <Link to={`/blog/${featured.slug}`} className="blog-featured">
+            <div className={`blog-featured__visual blog-featured__visual--${catColors[featured.category] || 'blue'}`}>
+              <span className="blog-featured__cat-bg">{featured.category}</span>
+            </div>
+            <div className="blog-featured__body">
+              <div className="blog-featured__meta">
+                <span className={`badge${catColors[featured.category] === 'cyan' ? ' badge-cyan' : ''}`}>
+                  {featured.category}
+                </span>
+                <span className="blog-meta-item"><Calendar size={13} /> {featured.date}</span>
+                <span className="blog-meta-item"><Clock size={13} /> {featured.readTime}</span>
+              </div>
+              <h2 className="blog-featured__title">{featured.title}</h2>
+              <p className="blog-featured__excerpt">{featured.excerpt}</p>
+              <div className="blog-featured__tags">
+                {featured.tags.slice(0, 4).map(t => (
+                  <span key={t} className="blog-tag">{t}</span>
+                ))}
+              </div>
+              <span className="blog-featured__cta">
+                Read Full Article <ArrowRight size={15} />
+              </span>
+            </div>
+          </Link>
+        </div>
+      </section>
+
+      {/* All Articles */}
+      <section className="section" style={{ paddingTop: 20 }}>
+        <div className="container">
+          <span className="section-label">All Articles</span>
           <div className="blog-grid">
-            {posts.map(({ title, category, date, excerpt, readTime }) => (
-              <article key={title} className="blog-card card">
-                <div className="blog-card__meta">
-                  <span className="badge badge-cyan">{category}</span>
-                  <span className="blog-card__date">{date}</span>
+            {rest.map(post => (
+              <Link key={post.id} to={`/blog/${post.slug}`} className="blog-card card">
+                <div className={`blog-card__visual blog-card__visual--${catColors[post.category] || 'blue'}`}>
+                  <span className="blog-card__cat-label">{post.category}</span>
                 </div>
-                <h2 className="blog-card__title">{title}</h2>
-                <p className="blog-card__excerpt">{excerpt}</p>
-                <div className="blog-card__footer">
-                  <span className="blog-card__read-time">{readTime}</span>
-                  <button className="blog-card__link" disabled>
-                    Read More →
-                  </button>
+                <div className="blog-card__body">
+                  <div className="blog-card__meta">
+                    <span className={`badge badge-sm${catColors[post.category] === 'cyan' ? ' badge-cyan' : ''}`}>
+                      {post.category}
+                    </span>
+                    <span className="blog-meta-item"><Clock size={12} /> {post.readTime}</span>
+                  </div>
+                  <h3 className="blog-card__title">{post.title}</h3>
+                  <p className="blog-card__excerpt">{post.excerpt}</p>
+                  <div className="blog-card__footer">
+                    <span className="blog-meta-item"><Calendar size={12} /> {post.date}</span>
+                    <span className="blog-card__read">Read Article <ArrowRight size={13} /></span>
+                  </div>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
+        </div>
+      </section>
 
-          {/* Coming Soon Notice */}
-          <div className="blog-coming-soon">
-            <div className="blog-coming-soon__dot" />
-            <p>More articles dropping soon. Check back regularly for the latest insights.</p>
-          </div>
+      {/* CTA */}
+      <section className="section-sm" style={{ background: 'var(--navy-mid)', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+        <div className="container text-center">
+          <h2 className="section-title">Need a Technology Partner?</h2>
+          <p className="section-subtitle" style={{ margin: '0 auto 32px' }}>
+            From custom software to AI solutions, SnapBrio builds digital products that drive real business results.
+          </p>
+          <Link to="/contact" className="btn btn-primary">
+            Start a Project <ArrowRight size={16} />
+          </Link>
         </div>
       </section>
     </div>

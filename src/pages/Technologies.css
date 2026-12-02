@@ -113,6 +113,8 @@
   .tech-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .tech-grid { grid-template-columns: 1fr; }
+  .tech-category__header { margin: -22px -22px 20px; padding: 16px 22px; }
+  .tech-table th, .tech-table td { padding: 12px 14px; font-size: 0.875rem; }
 }

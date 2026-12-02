@@ -185,10 +185,12 @@ a.contact-info__item-value:hover {
 }
 
 @media (max-width: 1024px) {
-  .contact-layout { grid-template-columns: 1fr; gap: 48px; }
+  .contact-layout { grid-template-columns: 1fr; gap: 40px; }
 }
 
-@media (max-width: 768px) {
-  .contact-form-wrap { padding: 28px 20px; }
-  .form-row { grid-template-columns: 1fr; }
+@media (max-width: 640px) {
+  .contact-form-wrap { padding: 24px 16px; }
+  .form-row { grid-template-columns: 1fr; gap: 16px; }
+  .contact-info__heading { font-size: 1.25rem; }
+  .contact-form .btn { justify-content: center; }
 }
