@@ -1,0 +1,81 @@
+.openings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.opening-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.opening-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.opening-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 0.8125rem;
+  color: var(--gray-500);
+}
+
+.opening-card__meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.opening-card__meta svg {
+  color: var(--blue-light);
+}
+
+.opening-card__desc {
+  font-size: 0.9375rem;
+  color: var(--gray-400);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.opening-card__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.careers-open-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 36px 40px;
+  border-radius: var(--radius-md);
+  background: var(--navy-mid);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.careers-open-cta h3 {
+  font-family: var(--font-heading);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.careers-open-cta p {
+  font-size: 0.9375rem;
+  color: var(--gray-500);
+}
+
+@media (max-width: 768px) {
+  .opening-card__header { flex-direction: column; }
+  .careers-open-cta { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+}
